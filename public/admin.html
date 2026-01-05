@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - E-Commerce</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f5f5;
+    }
+
+    header {
+      background-color: #1a1a1a;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    header h1 {
+      margin-bottom: 10px;
+    }
+
+    .logout-btn {
+      float: right;
+      padding: 10px 20px;
+      background-color: #d9534f;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .logout-btn:hover {
+      background-color: #c9302c;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 20px auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding: 0 20px;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .panel h2 {
+      margin-bottom: 20px;
+      color: #333;
+      border-bottom: 2px solid #007bff;
+      padding-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: #555;
+      font-weight: 500;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .product-table, .orders-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    .product-table th, .orders-table th {
+      background-color: #007bff;
+      color: white;
+      padding: 12px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .product-table td, .orders-table td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .product-table tbody tr:hover, .orders-table tbody tr:hover {
+      background-color: #f9f9f9;
+    }
+
+    .edit-btn, .delete-btn {
+      padding: 6px 12px;
+      margin-right: 5px;
+      font-size: 12px;
+    }
+
+    .delete-btn {
+      background-color: #d9534f;
+    }
+
+    .delete-btn:hover {
+      background-color: #c9302c;
+    }
+
+    .edit-btn {
+      background-color: #28a745;
+    }
+
+    .edit-btn:hover {
+      background-color: #218838;
+    }
+
+    .order-item {
+      background-color: #f9f9f9;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 4px;
+      border-left: 4px solid #007bff;
+    }
+
+    .order-item h4 {
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    .order-item p {
+      margin: 3px 0;
+      color: #666;
+      font-size: 13px;
+    }
+
+    .order-header {
+      background-color: #e9ecef;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+    }
+
+    .order-header h4 {
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    .order-header p {
+      margin: 3px 0;
+      color: #666;
+      font-size: 13px;
+    }
+
+    .stock-low {
+      color: #d9534f;
+      font-weight: bold;
+    }
+
+    .stock-ok {
+      color: #28a745;
+      font-weight: bold;
+    }
+
+    .login-container {
+      max-width: 400px;
+      margin: 100px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .login-container h2 {
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .login-container .form-group {
+      text-align: left;
+    }
+
+    .error-msg {
+      color: #d9534f;
+      padding: 10px;
+      background-color: #f2dede;
+      border-radius: 4px;
+      margin-bottom: 15px;
+    }
+
+    .success-msg {
+      color: #3c763d;
+      padding: 10px;
+      background-color: #dff0d8;
+      border-radius: 4px;
+      margin-bottom: 15px;
+    }
+
+    .fullwidth {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      .fullwidth {
+        grid-column: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="login-page">
+    <div class="login-container">
+      <h2>Admin Login</h2>
+      <div id="error-msg"></div>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Enter username">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password">
+      </div>
+      <button onclick="adminLogin()">Login</button>
+    </div>
+  </div>
+
+  <div id="admin-page" style="display: none;">
+    <header>
+      <button class="logout-btn" onclick="adminLogout()">Logout</button>
+      <h1>Admin Panel</h1>
+      <p>Welcome, <span id="admin-username"></span></p>
+    </header>
+
+    <div class="container">
+      <div class="panel">
+        <h2>Add New Product</h2>
+        <div id="add-product-msg"></div>
+        <div class="form-group">
+          <label>Product Name</label>
+          <input type="text" id="new-product-name" placeholder="e.g., Laptop">
+        </div>
+        <div class="form-group">
+          <label>Price</label>
+          <input type="number" id="new-product-price" placeholder="e.g., 999.99" step="0.01">
+        </div>
+        <div class="form-group">
+          <label>Stock Quantity</label>
+          <input type="number" id="new-product-stock" placeholder="e.g., 10" min="0">
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="new-product-description" placeholder="Product description (optional)"></textarea>
+        </div>
+        <button onclick="addProduct()">Add Product</button>
+      </div>
+
+      <div class="panel">
+        <h2>Manage Inventory</h2>
+        <table class="product-table">
+          <thead>
+            <tr>
+              <th>Product Name</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="products-list">
+            <tr><td colspan="4" style="text-align: center;">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel fullwidth">
+        <h2>Customer Orders</h2>
+        <div id="orders-list">
+          <p style="text-align: center;">Loading...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const apiUrl = 'http://localhost:3000/api';
+
+    async function adminLogin() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const errorMsg = document.getElementById('error-msg');
+
+      if (!username || !password) {
+        errorMsg.innerHTML = '<div class="error-msg">Please enter both username and password</div>';
+        return;
+      }
+
+      try {
+        const res = await fetch(`${apiUrl}/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          errorMsg.innerHTML = `<div class="error-msg">${data.error || 'Login failed'}</div>`;
+          return;
+        }
+
+        // Check if user is admin
+        const sessionRes = await fetch(`${apiUrl}/session`, { credentials: 'include' });
+        const session = await sessionRes.json();
+        if (!session || !session.isAdmin) {
+          errorMsg.innerHTML = '<div class="error-msg">You do not have admin access</div>';
+          await fetch(`${apiUrl}/logout`, { method: 'POST', credentials: 'include' });
+          return;
+        }
+
+        document.getElementById('admin-username').textContent = username;
+        document.getElementById('login-page').style.display = 'none';
+        document.getElementById('admin-page').style.display = 'block';
+        loadProducts();
+        loadOrders();
+      } catch (err) {
+        console.error('Login error:', err);
+        errorMsg.innerHTML = '<div class="error-msg">Error logging in. Please try again.</div>';
+      }
+    }
+
+    async function addProduct() {
+      const name = document.getElementById('new-product-name').value;
+      const price = document.getElementById('new-product-price').value;
+      const stock = document.getElementById('new-product-stock').value;
+      const description = document.getElementById('new-product-description').value;
+      const msgDiv = document.getElementById('add-product-msg');
+
+      if (!name || !price || stock === '') {
+        msgDiv.innerHTML = '<div class="error-msg">Please fill in all required fields</div>';
+        return;
+      }
+
+      try {
+        const res = await fetch(`${apiUrl}/admin/products`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ name, price: parseFloat(price), stock: parseInt(stock), description })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          msgDiv.innerHTML = `<div class="error-msg">${data.error || 'Failed to add product'}</div>`;
+          return;
+        }
+
+        msgDiv.innerHTML = '<div class="success-msg">Product added successfully!</div>';
+        document.getElementById('new-product-name').value = '';
+        document.getElementById('new-product-price').value = '';
+        document.getElementById('new-product-stock').value = '';
+        document.getElementById('new-product-description').value = '';
+        loadProducts();
+        setTimeout(() => { msgDiv.innerHTML = ''; }, 3000);
+      } catch (err) {
+        console.error('Error adding product:', err);
+        msgDiv.innerHTML = '<div class="error-msg">Error adding product. Please try again.</div>';
+      }
+    }
+
+    async function loadProducts() {
+      try {
+        const res = await fetch(`${apiUrl}/admin/products`, { credentials: 'include' });
+        const products = await res.json();
+
+        const list = document.getElementById('products-list');
+        if (!products || products.length === 0) {
+          list.innerHTML = '<tr><td colspan="4" style="text-align: center;">No products</td></tr>';
+          return;
+        }
+
+        list.innerHTML = products.map(p => `
+          <tr>
+            <td>${p.name}</td>
+            <td>$${p.price.toFixed(2)}</td>
+            <td><span class="${p.stock > 0 ? 'stock-ok' : 'stock-low'}">${p.stock}</span></td>
+            <td>
+              <button class="edit-btn" onclick="editStock('${p.id}', ${p.stock})">Update Stock</button>
+              <button class="delete-btn" onclick="deleteProduct('${p.id}')">Delete</button>
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        console.error('Error loading products:', err);
+      }
+    }
+
+    async function editStock(productId, currentStock) {
+      const newStock = prompt(`Update stock for product (current: ${currentStock}):`, currentStock);
+      if (newStock === null) return;
+
+      try {
+        const res = await fetch(`${apiUrl}/admin/products/${productId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ stock: parseInt(newStock) })
+        });
+
+        if (!res.ok) {
+          const data = await res.json();
+          alert(`Error: ${data.error || 'Failed to update stock'}`);
+          return;
+        }
+
+        alert('Stock updated successfully!');
+        loadProducts();
+      } catch (err) {
+        console.error('Error updating stock:', err);
+        alert('Error updating stock. Please try again.');
+      }
+    }
+
+    async function deleteProduct(productId) {
+      if (!confirm('Are you sure you want to delete this product?')) return;
+
+      try {
+        const res = await fetch(`${apiUrl}/admin/products/${productId}`, {
+          method: 'DELETE',
+          credentials: 'include'
+        });
+
+        if (!res.ok) {
+          const data = await res.json();
+          alert(`Error: ${data.error || 'Failed to delete product'}`);
+          return;
+        }
+
+        alert('Product deleted successfully!');
+        loadProducts();
+      } catch (err) {
+        console.error('Error deleting product:', err);
+        alert('Error deleting product. Please try again.');
+      }
+    }
+
+    async function loadOrders() {
+      try {
+        const res = await fetch(`${apiUrl}/admin/orders`, { credentials: 'include' });
+        const orders = await res.json();
+
+        const list = document.getElementById('orders-list');
+        if (!orders || orders.length === 0) {
+          list.innerHTML = '<p style="text-align: center;">No orders yet</p>';
+          return;
+        }
+
+        list.innerHTML = orders.map(order => `
+          <div class="order-header">
+            <h4>Order #${order.id.substring(0, 8).toUpperCase()}</h4>
+            <p><strong>Customer:</strong> ${order.customer.name}</p>
+            <p><strong>Email:</strong> ${order.customer.email}</p>
+            <p><strong>Address:</strong> ${order.customer.address}</p>
+            <p><strong>Total:</strong> $${order.total.toFixed(2)}</p>
+            <p><strong>Date:</strong> ${new Date(order.createdAt).toLocaleString()}</p>
+            <p><strong>Status:</strong> ${order.status}</p>
+          </div>
+          <div>
+            ${order.items.map(item => `
+              <div class="order-item">
+                <h4>${item.name}</h4>
+                <p>Quantity: ${item.qty} | Price: $${item.price.toFixed(2)}</p>
+              </div>
+            `).join('')}
+          </div>
+        `).join('');
+      } catch (err) {
+        console.error('Error loading orders:', err);
+        document.getElementById('orders-list').innerHTML = '<p style="text-align: center; color: red;">Error loading orders</p>';
+      }
+    }
+
+    async function adminLogout() {
+      if (!confirm('Are you sure you want to logout?')) return;
+      try {
+        await fetch(`${apiUrl}/logout`, { method: 'POST', credentials: 'include' });
+        document.getElementById('admin-page').style.display = 'none';
+        document.getElementById('login-page').style.display = 'block';
+        document.getElementById('username').value = '';
+        document.getElementById('password').value = '';
+      } catch (err) {
+        console.error('Logout error:', err);
+      }
+    }
+
+    // Check if already logged in
+    async function checkAdminSession() {
+      try {
+        const res = await fetch(`${apiUrl}/session`, { credentials: 'include' });
+        const session = await res.json();
+        if (session && session.isAdmin) {
+          document.getElementById('admin-username').textContent = session.username;
+          document.getElementById('login-page').style.display = 'none';
+          document.getElementById('admin-page').style.display = 'block';
+          loadProducts();
+          loadOrders();
+        }
+      } catch (err) {
+        console.error('Session check error:', err);
+      }
+    }
+
+    checkAdminSession();
+  </script>
+</body>
+</html>

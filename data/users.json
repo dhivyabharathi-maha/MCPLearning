@@ -1,0 +1,138 @@
+[
+  {
+    "id": "a5cf1d58-9886-4dbd-ae73-77b06a4fce88",
+    "username": "admin",
+    "password": "admin",
+    "isAdmin": true,
+    "orders": [],
+    "cart": []
+  },
+  {
+    "id": "5e8dd12b-6863-438f-a0a4-a9269d5137b9",
+    "username": "dhivya",
+    "password": "Test@1",
+    "isAdmin": false,
+    "orders": [
+      "06799ae3-2e38-4bcb-9ec3-2033510174ce",
+      "f3728bac-86bb-47ea-8fef-632800780f19"
+    ],
+    "cart": []
+  },
+  {
+    "id": "614bc1e6-0c70-483e-b101-fb2ddb030845",
+    "username": "dhivya1",
+    "password": "Test@1",
+    "isAdmin": false,
+    "orders": []
+  },
+  {
+    "id": "a133ed04-a9e6-47a0-9416-78a2a75ad2ad",
+    "username": "dhivya bharathi",
+    "password": "Test@1",
+    "isAdmin": false,
+    "orders": [],
+    "cart": [
+      {
+        "productId": "p2",
+        "name": "Mouse",
+        "price": 29.99,
+        "qty": 1
+      },
+      {
+        "productId": "p3",
+        "name": "Keyboard",
+        "price": 79.99,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "aa9751c2-e402-407f-9f74-5802bf2120dc",
+    "username": "dhivya2",
+    "password": "Test@1",
+    "isAdmin": false,
+    "orders": [],
+    "cart": [
+      {
+        "productId": "p4",
+        "name": "Monitor",
+        "price": 299.99,
+        "qty": 11
+      }
+    ]
+  },
+  {
+    "id": "757b5f83-1fb9-4dbb-aedf-2625bb6a815b",
+    "username": "testuser_1767601960409",
+    "password": "password123",
+    "isAdmin": false,
+    "orders": [],
+    "cart": []
+  },
+  {
+    "id": "27a62e69-e3d1-4742-ac98-f16c2a79891b",
+    "username": "testuser_1767602326005",
+    "password": "password123",
+    "isAdmin": false,
+    "orders": [],
+    "cart": []
+  },
+  {
+    "id": "c018a49f-d6db-49af-bef0-e00f2f616011",
+    "username": "testuser",
+    "password": "password",
+    "isAdmin": false,
+    "orders": [
+      "84208df8-aed2-4c93-8c02-3788f768149f",
+      "79ba60f4-b205-43ca-9467-4440392761d3",
+      "a117266e-2dca-4472-80d6-3df6d2c56fa5",
+      "f1b53849-3044-4bfd-b693-6889d194f187",
+      "320dea63-63f2-4507-84fb-a9027676982b",
+      "9729402e-6605-42da-a78c-42e8f63caad4",
+      "d1a3b671-a0b2-4890-b500-637017fb1daa",
+      "91605211-87d4-4171-9201-98c580483de8",
+      "a93e3dc6-cb17-4f88-ab76-f39b1128940d"
+    ],
+    "cart": []
+  },
+  {
+    "id": "09a0f0db-ed42-4a2e-a0b2-cb7b445f2512",
+    "username": "testuser_1767602541720",
+    "password": "password123",
+    "isAdmin": false,
+    "orders": [],
+    "cart": []
+  },
+  {
+    "id": "8cbc2097-a348-4534-ae4f-33aedba6d347",
+    "username": "testuser_1767602620889",
+    "password": "password123",
+    "isAdmin": false,
+    "orders": [],
+    "cart": []
+  },
+  {
+    "id": "e37977e3-c53d-42b3-852f-59c09b03ff9f",
+    "username": "testuser_1767604819023",
+    "password": "password123",
+    "isAdmin": false,
+    "orders": [],
+    "cart": []
+  },
+  {
+    "id": "990ff52f-47d9-4e8d-900f-fb07482ffdeb",
+    "username": "testuser_1767606214961",
+    "password": "password123",
+    "isAdmin": false,
+    "orders": [],
+    "cart": []
+  },
+  {
+    "id": "f2233bae-f7b5-4d12-b1f6-cbf469e9d8ff",
+    "username": "testuser_1767606319626",
+    "password": "password123",
+    "isAdmin": false,
+    "orders": [],
+    "cart": []
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "22ea9974-b919-47b6-b689-61e4b3f34178",
+    "name": "Test Product 1767604804633",
+    "price": 99.99,
+    "stock": 100,
+    "description": "Test product description"
+  },
+  {
+    "id": "5d56e38c-7749-4f1b-82c0-b7cb32ac85af",
+    "name": "Test Product 1767606200357",
+    "price": 99.99,
+    "stock": 50,
+    "description": "Test product description"
+  },
+  {
+    "id": "30970706-183f-452a-a2ec-2471059de62b",
+    "name": "Test Product 1767606304614",
+    "price": 99.99,
+    "stock": 50,
+    "description": "Test product description"
+  }
+]
