@@ -90,7 +90,7 @@ app.post('/api/logout', (req, res) => {
     }
   }
   req.session.user = null;
-  req.session.cart = [];
+    req.session.cart = [];
   res.json({ success: true });
 });
 
@@ -138,17 +138,26 @@ app.post('/api/checkout', (req, res) => {
   const cart = getCart(req);
   if (cart.length === 0) return res.status(400).json({ error: 'Cart is empty' });
   
-  const { name, email, address } = req.body;
+  const { name, email, address, selectedProductIds } = req.body;
+  
+  // Filter cart to only selected items
+  const itemsToCheckout = selectedProductIds && selectedProductIds.length > 0 
+    ? cart.filter(i => selectedProductIds.includes(i.productId))
+    : cart;
+  
+  if (itemsToCheckout.length === 0) {
+    return res.status(400).json({ error: 'No items selected for checkout' });
+  }
   const products = readJSON(productsFile);
   
-  for (const item of cart) {
+  for (const item of itemsToCheckout) {
     const product = products.find(p => p.id === item.productId);
     if (!product || item.qty > product.stock) {
       return res.status(400).json({ error: `Insufficient stock for ${item.name}` });
     }
   }
   
-  for (const item of cart) {
+  for (const item of itemsToCheckout) {
     const product = products.find(p => p.id === item.productId);
     product.stock -= item.qty;
   }
@@ -158,8 +167,8 @@ app.post('/api/checkout', (req, res) => {
     id: uuidv4(),
     userId: req.session.user.id,
     username: req.session.user.username,
-    items: cart,
-    total: cart.reduce((s, i) => s + i.price * i.qty, 0),
+    items: itemsToCheckout,
+    total: itemsToCheckout.reduce((s, i) => s + i.price * i.qty, 0),
     customer: { name, email, address },
     createdAt: new Date().toISOString(),
     status: 'confirmed'
@@ -174,11 +183,11 @@ app.post('/api/checkout', (req, res) => {
   if (user) {
     user.orders = user.orders || [];
     user.orders.push(order.id);
-    user.cart = [];
+    user.cart = cart.filter(i => !selectedProductIds.includes(i.productId));
     writeJSON(usersFile, users);
   }
   
-  req.session.cart = [];
+  req.session.cart = cart.filter(i => !selectedProductIds.includes(i.productId));
   res.json({ success: true, order });
 });
 
@@ -259,3 +268,11 @@ app.delete('/api/admin/products/:id', (req, res) => {
 app.listen(PORT, () => {
   console.log(` E-commerce server running on http://localhost:${PORT}`);
 });
+
+
+
+
+
+
+
+

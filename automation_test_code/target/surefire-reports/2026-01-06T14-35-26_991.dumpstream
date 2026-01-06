@@ -1,4 +1,4 @@
-# Created at 2026-01-05T14:08:13.401
+# Created at 2026-01-06T14:35:27.154
 Boot Manifest-JAR contains absolute paths in classpath 'D:\e-commerce\automation_test_code\target\test-classes'
 Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
 'other' has different root

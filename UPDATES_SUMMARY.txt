@@ -1,0 +1,53 @@
+﻿# E-Commerce Cart Selection Feature - Updates Summary
+
+## Overview
+Added functionality to allow users to select specific items from their cart before checkout, instead of having to checkout all items at once.
+
+## Changes Made
+
+### 1. Frontend (app.js) - Cart Selection Functionality
+- Added cartSelections object to track selected items
+- Added toggleItemSelection() - Select/deselect individual items
+- Added selectAllItems() - Select all items in cart
+- Added deselectAllItems() - Clear all selections
+- Enhanced loadCart() with:
+  - Checkboxes next to each item
+  - Visual highlighting (green) for selected items
+  - Select All / Deselect All buttons
+  - Shows selected items count
+- Updated updateCartTotal() to show both total and selected total
+- Modified checkout() to send selected items only
+
+### 2. Backend (server.js) - Selective Checkout
+- Updated /api/checkout endpoint to accept selectedProductIds
+- Filters cart to process only selected items
+- Validates that at least one item is selected
+- Only removes selected items from user's cart
+- Unselected items remain for future checkout
+- Orders created contain only selected items
+
+### 3. UI (index.html) - Cart Display Updates
+- Added selected-total display element
+- Added checkout-button (hidden until items selected)
+- Updated checkout form title
+- Added helpful instruction text
+
+## Features Implemented
+
+ Individual Item Selection - Checkbox next to each item
+ Bulk Selection - Select/Deselect All buttons
+ Visual Feedback - Selected items highlighted in green
+ Dual Totals - Cart total + Selected items total
+ Smart Checkout - Button only shows when items selected
+ Partial Checkout - Leave unselected items for later
+ Cart Persistence - Unselected items stay in cart
+
+## How to Use
+
+1. Login and add items to cart
+2. Check boxes next to items you want to purchase
+3. Click "Select All" or individual checkboxes
+4. View updated "Selected Total"
+5. Fill in checkout details (name, email, address)
+6. Click "Place Order" to checkout selected items
+7. Unselected items remain in cart for future purchase

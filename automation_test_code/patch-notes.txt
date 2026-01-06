@@ -1,0 +1,8 @@
+Patches applied:
+- testRemoveFromCart: wait for stalenessOf(firstItem) after clicking delete
+- testMyOrdersDisplay: ensure all checkboxes selected before placing order
+- testCheckoutProcess: select all checkboxes before placing order
+- testCompleteUserJourney: select all checkboxes in cart before checkout
+- testDeselectAllCartItems: use a wait lambda to ensure checkboxes are all unchecked (avoid stale elements)
+
+Next: run mvn test to verify.

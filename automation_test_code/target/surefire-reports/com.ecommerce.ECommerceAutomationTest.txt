@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.ecommerce.ECommerceAutomationTest
 -------------------------------------------------------------------------------
-Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 22.281 s - in com.ecommerce.ECommerceAutomationTest
+Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 103.4 s -- in com.ecommerce.ECommerceAutomationTest

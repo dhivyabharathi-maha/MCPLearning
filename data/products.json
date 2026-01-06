@@ -1,21 +1,21 @@
 [
   {
-    "id": "22ea9974-b919-47b6-b689-61e4b3f34178",
-    "name": "Test Product 1767604804633",
+    "id": "fc21f8df-5232-4bec-97b7-a8f61e2537f6",
+    "name": "Test Product 1767692863222",
     "price": 99.99,
-    "stock": 100,
+    "stock": 97,
     "description": "Test product description"
   },
   {
-    "id": "5d56e38c-7749-4f1b-82c0-b7cb32ac85af",
-    "name": "Test Product 1767606200357",
+    "id": "94a5a7f5-b925-490b-a8f8-c417b1ba5d97",
+    "name": "Test Product 1767693046101",
     "price": 99.99,
-    "stock": 50,
+    "stock": 49,
     "description": "Test product description"
   },
   {
-    "id": "30970706-183f-452a-a2ec-2471059de62b",
-    "name": "Test Product 1767606304614",
+    "id": "3c616f65-be68-4894-8650-a7cf693826ac",
+    "name": "Test Product 1767694973206",
     "price": 99.99,
     "stock": 50,
     "description": "Test product description"
