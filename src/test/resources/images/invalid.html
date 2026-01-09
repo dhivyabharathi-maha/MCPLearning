@@ -1,0 +1,473 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Automation Test Results</title>
+<link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+<link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+<link href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@d6562a79075e061305ccfdb82f01e5e195e2d307/spark/css/spark-style.css" rel="stylesheet" />
+<link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@7cc78ce/spark/js/jsontree.js"></script>
+<style type="text/css"></style></head><body class="spa bdd-report ">
+  <div class="app">
+    <div class="layout">
+<div class="header navbar">
+<div class="vheader">
+<div class="nav-logo">
+<a href="#">
+<div class="logo" style="background-image: url('https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png')"></div>
+</a>
+</div>
+<ul class="nav-left">
+<li class="search-box">
+<a class="search-toggle" href="#">
+<i class="search-icon fa fa-search"></i>
+<i class="search-icon-close fa fa-close"></i>
+</a>
+</li>
+<li class="search-input"><input id="search-tests" class="form-control" type="text" placeholder="Search..."></li>
+</ul>
+<ul class="nav-right">
+<li class="m-r-10">
+<a href="#"><span class="badge badge-primary">TDISDI AUTOMATION TEST</span></a>
+</li>
+<li class="m-r-10">
+<a href="#"><span class="badge badge-primary">Dec 11, 2025 01:52:31 pm</span></a>
+</li>
+</ul>
+</div>
+</div><div class="side-nav">
+<div class="side-nav-inner">
+<ul class="side-nav-menu">
+<li class="nav-item dropdown" onclick="toggleView('dashboard-view')">
+<a id="nav-dashboard" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-bar-chart"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('test-view')">
+<a id="nav-test" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-list"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('category-view')">
+<a id="nav-category" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-tag"></i></span>
+</a>
+</li>
+</ul>
+</div>
+</div>      <div class="vcontainer">
+        <div class="main-content">
+<div class="container-fluid p-4 view dashboard-view">
+<div class="row">
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0">Started</p>
+<h3>Dec 11, 2025 01:52:31 pm</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0">Ended</p>
+<h3>Dec 11, 2025 01:57:43 pm</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0 text-pass">Features Passed</p>
+<h3>0</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0 text-fail">Features Failed</p>
+<h3>1</h3>
+</div></div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-4">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Features</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='parent-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='0%'>
+<b>0</b> features passed
+</small>
+</div>
+<div>
+<small data-tooltip='100%'><b>1</b> features failed,
+<b>0</b> skipped, <b data-tooltip='0%'>0</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Scenarios</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='child-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='0%'><b>0</b> scenarios passed</small></div>
+<div>
+<small data-tooltip='100%'><b>1</b> scenarios failed,
+<b>0</b> skipped, <b data-tooltip='%'>0</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Steps</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='grandchild-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='95%'><b>21</b> steps passed</small></div>
+<div>
+<small data-tooltip='4%'><b>1</b> steps failed,
+<b>0</b> skipped, <b data-tooltip='%'>0</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-md-12">
+<div class="card"><div class="card-header"><p>Timeline</p></div>
+<div class="card-body pt-0"><div>
+<canvas id="timeline" height="120"></canvas>
+</div></div>
+</div>
+</div></div>
+<script>
+var timeline = {
+"Register a Professional Candidate":307.767
+};
+</script>
+<div class="row">
+<div class="col-lg-6 col-md-12 category-container">
+<div class="card">
+<div class="card-header"><p>Tags</p></div>
+<div class="card-body pb-0 pt-0"><table class="table table-sm table-bordered">
+<thead><tr class="bg-gray"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th><th>Others</th><th>Passed %</th></tr></thead><tbody>
+<tr>
+<td>@nonHqUser</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="col-lg-6 col-md-12 sysenv-container">
+<div class="card">
+<div class="card-header"><p>System/Environment</p></div>
+<div class="card-body pb-0 pt-0"><table class="table table-sm table-bordered">
+<thead><tr class="bg-gray"><th>Name</th><th>Value</th></tr></thead>
+<tbody>
+<tr>
+<td>Tester</td>
+<td>Dhivya</td>
+</tr>
+<tr>
+<td>Project</td>
+<td>TDISDI Automation</td>
+</tr>
+<tr>
+<td>OS</td>
+<td>Windows</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+</div>
+<script>
+var statusGroup = {
+parentCount: 5,
+passParent: 0,
+failParent: 1,
+warningParent: 0,
+skipParent: 0,
+childCount: 5,
+passChild: 0,
+failChild: 1,
+warningChild: 0,
+skipChild: 0,
+infoChild: 0,
+grandChildCount: 5,
+passGrandChild: 21,
+failGrandChild: 1,
+warningGrandChild: 0,
+skipGrandChild: 0,
+infoGrandChild: 0,
+eventsCount: 5,
+};
+</script><div class="test-wrapper row view test-view">
+  <div class="test-list">
+    <div class="test-list-tools">
+<ul class="tools pull-left">
+<li><a href="#"><span class="font-size-14">Tests</span></a></li>
+</ul>
+<ul class="tools text-right">
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-exclamation-circle"></i></a>
+<ul id="status-toggle" class="dropdown-menu dropdown-md p-v-0">
+<a class="dropdown-item" status="fail" href="#"><span>Fail</span><span class="status danger"></span></a>
+<div class="dropdown-divider"></div>
+<a status="clear" class="dropdown-item" href="#"><span>Clear</span><span class="pull-right"><i class="fa fa-close"></i></span></a>
+</ul>
+</li>
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-tag"></i></a>
+<ul id="tag-toggle" class="dropdown-menu dropdown-md p-v-0">
+<a class="dropdown-item" href="#">@nonHqUser</a>
+</ul>
+</li>
+</ul>
+</div>    <div class="test-list-wrapper scrollable">
+      <ul class="test-list-item">
+        <li class="test-item"  status="fail" test-id="1"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">Register a Professional Candidate</p>
+            <p class="text-sm">
+              <span>1:52:34 pm</span> / <span>00:05:07:767</span>
+              <span class="badge fail-bg log float-right">Fail</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-fail">Register a Professional Candidate</h5>
+<span class='badge badge-success'>12.11.2025 1:52:34 pm</span>
+<span class='badge badge-danger'>12.11.2025 1:57:42 pm</span>
+<span class='badge badge-default'>00:05:07:767</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=1</span>
+<span class='badge badge-default pointer float-right ml-1 et'><i class="fa fa-chevron-down"></i></span>
+<span class='badge badge-default pointer float-right ct'><i class="fa fa-chevron-up"></i></span>
+</div>
+<div class="m-t-10 m-l-5"></div>
+</div>
+</div>
+<div class="accordion mt-4">
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="2"><span class="badge log fail-bg mr-2">Fail</span>Verify user without member number is registered as Instructor  in Instructor trainer login</div>
+      </div>
+    </div>
+        <div class="">
+          <div class="card-body">
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.the_non_hq_user_log_in_and_checks_instructor_level_is_not_applicable()">
+                <span>Given the non-hq user log in and checks instructor level is not applicable</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.the_user_logs_in_to_the_website_as_instructor_trainer()">
+                <span>And the user logs in to the website as Instructor Trainer</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.the_user_navigates_to_the_register_a_professional_candidate_form()">
+                <span>Then the user navigates to the Register a Professional Candidate form</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.the_user_checks_for_mandatory_error_message_when_next_button_clicked_without_values()">
+                <span>And the user checks for mandatory error message when next button clicked without values</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.the_user_fills_the_leadership_application_by_selecting_facility_and_choosing_user_without_member_number()">
+                <span>And the user fills the leadership application by selecting facility and choosing user without member number</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.the_user_checks_that_the_remove_user_option_works_correctly()">
+                <span>And the user checks that the remove user option works correctly</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.user_selection_after_removing()">
+                <span>Then the user again selects the user without member number and navigates to course page</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.the_user_checks_previous_button_works_correctly_in_course_selection_page()">
+                <span>And the user checks previous button works correctly in course selection page</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.user_adds_course_to_register_as_instructo()">
+                <span>And the user adds course to register as dive master</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.the_user_checks_that_future_dates_are_not_allowed_in_the_certification_date_field()">
+                <span>Then the user checks that future dates are not allowed in the certification date field</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.the_user_checks_previous_button_works_correctly_in_file_upload_page()">
+                <span>And the user checks previous button works correctly in file upload page</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.the_user_uploads_all_mandatory_files()">
+                <span>And the user uploads all mandatory files</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.the_user_checks_that_the_add_more_files_option_works_correctly()">
+                <span>Then the user checks that the Add More Files option works correctly</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.the_user_checks_previous_page_works_fine_in_checkout_page()">
+                <span>And the user checks previous page works fine in checkout page</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.the_user_completes_the_payment_using_new_credit_card_details()">
+                <span>And the user completes the payment using new credit card details</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.the_user_changes_the_role_to_super_administrator()">
+                <span>Then the user changes the role to Super Administrator</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.the_user_bill_batches_the_candidate_registered_for_professional_as_instructor()">
+                <span>And the user bill-batches the candidate registered for professional as Instructor and also checks cancel button in bill batch is working fine</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.go_back_button_in_view_application()">
+                <span>Then the user checks go back button in view application is working fine</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.the_user_finalizes_the_application_of_the_professional_registered_as_instructor()">
+                <span>And the user verifies the details in view application form</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.approving_all_courses()">
+                <span>Then the user finalizes the application  by approving all courses in the list</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="stepDefinition.NonHqUserRegistration.the_user_logs_in_to_the_non_hq_region_as_regional_officer_and_activates_the_rating()">
+                <span>And the user logs in to the Non-HQ region as Regional Officer and checks in professional printing tools</span>
+      <div>
+      </div>
+              </div>
+              <div class="step fail-bg" >
+                <span>Then the user registered for professional logs in and verifies that the profile level is changed to Instructor and related functionalities are accessible</span>
+      <div>Step undefined
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+<div class="test-content scrollable">
+<div class="test-content-tools">
+<ul><li><a class="back-to-test" href="#"><i class="fa fa-arrow-left"></i></a></li></ul>
+</div>
+<div class="test-content-detail"><div class="detail-body"></div></div>
+</div></div>
+<div class="test-wrapper row view category-view attributes-view">
+<div class="test-list">
+<div class="test-list-tools">
+<ul class="tools pull-left"><li><a href=""><span class="font-size-14">Category</span></a></li></ul>
+<ul class="tools text-right"><li><a href="#"><span class="badge badge-primary">1</span></a></li></ul>
+</div>
+<div class="test-list-wrapper scrollable">
+<ul class="test-list-item">
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-danger'>1</span>
+</span>
+<p class="name">@nonHqUser</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@nonHqUser</h4>
+<span status="fail" class='badge log badge-danger'>1 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>13:52:34 pm</td>
+<td>
+<a href="#" class="linked" test-id='1' id='2'>Verify user without member number is registered as Instructor in Instructor trainer login</a>
+<div class="">
+<span class="badge badge-default">Register a Professional Candidate.Verify user without member number is registered as Instructor in Instructor trainer login</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="test-content scrollable">
+<div class="test-content-detail">
+<div class="detail-body"></div>
+</div>
+</div>
+</div>        </div>
+      </div>
+    </div>
+  </div>
+<script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@d6562a79075e061305ccfdb82f01e5e195e2d307/spark/js/spark-script.js"></script>
+<script type="text/javascript"></script></body>
+</html>
